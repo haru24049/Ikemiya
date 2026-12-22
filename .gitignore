@@ -1,0 +1,13 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PDF files (lecture materials, references, exams)
+*.pdf
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
