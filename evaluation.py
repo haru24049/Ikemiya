@@ -20,6 +20,9 @@ CLUSTER_COLORS = {
     5: "tab:purple",
 }
 
+# 発表レジュメ・資料掲載用の高解像度出力設定（DPI）。
+GRAPH_DPI = 600
+
 
 def score_predictions(labels: np.ndarray, scores: np.ndarray) -> dict[str, float]:
     """二値正解と連続スコアからMAEとROC-AUCを計算する。"""
@@ -146,7 +149,7 @@ def save_graphs(
         axis.grid(True, alpha=0.3)
         axis.legend()
         fig.tight_layout()
-        fig.savefig(graph_dir / filename, dpi=160)
+        fig.savefig(graph_dir / filename, dpi=GRAPH_DPI)
         plt.close(fig)
 
     # 比較用ROC曲線は、通常PCA（p>=1）とスイッチングPCAのAUC最良モデル同士を描く。
@@ -163,7 +166,7 @@ def save_graphs(
     _finish_roc(axis, "ROC curves: best AUC models")
     axis.legend()
     fig.tight_layout()
-    fig.savefig(graph_dir / "roc_curves.png", dpi=160)
+    fig.savefig(graph_dir / "roc_curves.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     # --- 通常PCA単体 ---
@@ -182,7 +185,7 @@ def save_graphs(
     axis.grid(True, alpha=0.3)
     axis.legend()
     fig.tight_layout()
-    fig.savefig(graph_dir / "pca_mae.png", dpi=160)
+    fig.savefig(graph_dir / "pca_mae.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     fig, axis = plt.subplots(figsize=(8, 5))
@@ -204,7 +207,7 @@ def save_graphs(
     axis.grid(True, alpha=0.3)
     axis.legend()
     fig.tight_layout()
-    fig.savefig(graph_dir / "pca_roc_auc.png", dpi=160)
+    fig.savefig(graph_dir / "pca_roc_auc.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     fig, axis = plt.subplots(figsize=(8, 6))
@@ -220,7 +223,7 @@ def save_graphs(
     _finish_roc(axis, "PCA: ROC curve (best AUC model)")
     axis.legend()
     fig.tight_layout()
-    fig.savefig(graph_dir / "pca_roc_curves.png", dpi=160)
+    fig.savefig(graph_dir / "pca_roc_curves.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     # --- スイッチングPCA単体 ---
@@ -244,7 +247,7 @@ def save_graphs(
     axis.grid(True, alpha=0.3)
     axis.legend(title="Clusters")
     fig.tight_layout()
-    fig.savefig(graph_dir / "switching_mae.png", dpi=160)
+    fig.savefig(graph_dir / "switching_mae.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     fig, axis = plt.subplots(figsize=(8, 5))
@@ -267,7 +270,7 @@ def save_graphs(
     axis.grid(True, alpha=0.3)
     axis.legend(title="Clusters")
     fig.tight_layout()
-    fig.savefig(graph_dir / "switching_roc_auc.png", dpi=160)
+    fig.savefig(graph_dir / "switching_roc_auc.png", dpi=GRAPH_DPI)
     plt.close(fig)
 
     fig, axis = plt.subplots(figsize=(8, 6))
@@ -286,5 +289,5 @@ def save_graphs(
     _finish_roc(axis, "Switching PCA: ROC curve (best AUC model)")
     axis.legend()
     fig.tight_layout()
-    fig.savefig(graph_dir / "switching_roc_curves.png", dpi=160)
+    fig.savefig(graph_dir / "switching_roc_curves.png", dpi=GRAPH_DPI)
     plt.close(fig)
