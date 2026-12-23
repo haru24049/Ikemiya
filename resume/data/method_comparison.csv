@@ -1,0 +1,8 @@
+method_id,label_ja,label_en,condition,mae,mae_sd,roc_auc,roc_auc_sd,note
+non_personalized_mean,非パーソナライズ平均,Non-personalized mean,"K=1, p=0",0.5163,,0.5397,,観光地別全体平均
+grouplens_all,GroupLens（全員）,GroupLens (all),K=1,0.4879,,0.7135,,メモリベース基準
+kmeans_grouplens_best_auc,k-Means+GroupLens,k-Means+GroupLens (K=2),K=2 (AUC最良),0.4735,0.0101,0.7371,0.0303,メモリベースAUC最良
+kmeans_grouplens_best_mae,k-Means+GroupLens,k-Means+GroupLens (K=8),K=8 (MAE最良),0.4619,0.0249,0.6884,0.0498,メモリベースMAE最良
+pca_best,通常PCA,PCA (p=2),"K=1, p=2",0.4560625943057959,,0.6927083333333334,,通常PCA最良 (MAE/AUC)
+switching_pca_best_mae,スイッチングPCA,"Switching PCA (K=2, p=1)","K=2, p=1 (MAE最良)",0.4543516207397781,,0.6783854166666666,,全手法中MAE最小
+switching_pca_best_auc,スイッチングPCA,"Switching PCA (K=4, p=5)","K=4, p=5 (AUC最良)",0.5423753159392554,,0.7473958333333333,,全手法中AUC最大

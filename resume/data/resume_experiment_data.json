@@ -1,0 +1,174 @@
+{
+  "dataset": {
+    "n_users": 70,
+    "n_places": 21,
+    "n_train_ones": 385,
+    "n_train_zeros": 1085,
+    "n_test": 56,
+    "n_test_pos": 32,
+    "n_test_neg": 24,
+    "const_one_mae": 0.42857142857142855
+  },
+  "method_comparison": [
+    {
+      "method_id": "non_personalized_mean",
+      "label_ja": "非パーソナライズ平均",
+      "label_en": "Non-personalized mean",
+      "condition": "K=1, p=0",
+      "mae": 0.5163,
+      "mae_sd": null,
+      "roc_auc": 0.5397,
+      "roc_auc_sd": null,
+      "note": "観光地別全体平均"
+    },
+    {
+      "method_id": "grouplens_all",
+      "label_ja": "GroupLens（全員）",
+      "label_en": "GroupLens (all)",
+      "condition": "K=1",
+      "mae": 0.4879,
+      "mae_sd": null,
+      "roc_auc": 0.7135,
+      "roc_auc_sd": null,
+      "note": "メモリベース基準"
+    },
+    {
+      "method_id": "kmeans_grouplens_best_auc",
+      "label_ja": "k-Means+GroupLens",
+      "label_en": "k-Means+GroupLens (K=2)",
+      "condition": "K=2 (AUC最良)",
+      "mae": 0.4735,
+      "mae_sd": 0.0101,
+      "roc_auc": 0.7371,
+      "roc_auc_sd": 0.0303,
+      "note": "メモリベースAUC最良"
+    },
+    {
+      "method_id": "kmeans_grouplens_best_mae",
+      "label_ja": "k-Means+GroupLens",
+      "label_en": "k-Means+GroupLens (K=8)",
+      "condition": "K=8 (MAE最良)",
+      "mae": 0.4619,
+      "mae_sd": 0.0249,
+      "roc_auc": 0.6884,
+      "roc_auc_sd": 0.0498,
+      "note": "メモリベースMAE最良"
+    },
+    {
+      "method_id": "pca_best",
+      "label_ja": "通常PCA",
+      "label_en": "PCA (p=2)",
+      "condition": "K=1, p=2",
+      "mae": 0.4560625943057959,
+      "mae_sd": null,
+      "roc_auc": 0.6927083333333334,
+      "roc_auc_sd": null,
+      "note": "通常PCA最良 (MAE/AUC)"
+    },
+    {
+      "method_id": "switching_pca_best_mae",
+      "label_ja": "スイッチングPCA",
+      "label_en": "Switching PCA (K=2, p=1)",
+      "condition": "K=2, p=1 (MAE最良)",
+      "mae": 0.4543516207397781,
+      "mae_sd": null,
+      "roc_auc": 0.6783854166666666,
+      "roc_auc_sd": null,
+      "note": "全手法中MAE最小"
+    },
+    {
+      "method_id": "switching_pca_best_auc",
+      "label_ja": "スイッチングPCA",
+      "label_en": "Switching PCA (K=4, p=5)",
+      "condition": "K=4, p=5 (AUC最良)",
+      "mae": 0.5423753159392554,
+      "mae_sd": null,
+      "roc_auc": 0.7473958333333333,
+      "roc_auc_sd": null,
+      "note": "全手法中AUC最大"
+    }
+  ],
+  "klines_summary": [
+    {
+      "K": 2,
+      "min_objective": 183.62814697037956,
+      "median_objective": 188.02848734743554,
+      "converged_runs": 300,
+      "total_runs": 300,
+      "selected_iterations": 5,
+      "cluster_sizes": [
+        31,
+        39
+      ],
+      "best_mae": 0.4543516207397781,
+      "best_mae_p": 1,
+      "best_roc_auc": 0.7005208333333333,
+      "best_roc_auc_p": 2
+    },
+    {
+      "K": 3,
+      "min_objective": 163.66734599830832,
+      "median_objective": 170.63874005084617,
+      "converged_runs": 300,
+      "total_runs": 300,
+      "selected_iterations": 5,
+      "cluster_sizes": [
+        26,
+        28,
+        16
+      ],
+      "best_mae": 0.4909487726396467,
+      "best_mae_p": 1,
+      "best_roc_auc": 0.6080729166666666,
+      "best_roc_auc_p": 1
+    },
+    {
+      "K": 4,
+      "min_objective": 147.3110007472052,
+      "median_objective": 157.02602087381294,
+      "converged_runs": 300,
+      "total_runs": 300,
+      "selected_iterations": 6,
+      "cluster_sizes": [
+        18,
+        17,
+        13,
+        22
+      ],
+      "best_mae": 0.4649419454123353,
+      "best_mae_p": 1,
+      "best_roc_auc": 0.7473958333333333,
+      "best_roc_auc_p": 5
+    },
+    {
+      "K": 5,
+      "min_objective": 135.80484433229338,
+      "median_objective": 145.65080760365902,
+      "converged_runs": 300,
+      "total_runs": 300,
+      "selected_iterations": 5,
+      "cluster_sizes": [
+        18,
+        16,
+        17,
+        9,
+        10
+      ],
+      "best_mae": 0.509354496012288,
+      "best_mae_p": 3,
+      "best_roc_auc": 0.6321614583333333,
+      "best_roc_auc_p": 3
+    }
+  ],
+  "switching_k2_best_auc": {
+    "K": 2,
+    "p": 2,
+    "mae": 0.4706452396062297,
+    "roc_auc": 0.7005208333333333
+  },
+  "roc_auc_check": {
+    "PCA_p0": 0.5397135416666667,
+    "PCA_p2": 0.6927083333333334,
+    "Switching_K4_p5": 0.7473958333333333
+  }
+}
